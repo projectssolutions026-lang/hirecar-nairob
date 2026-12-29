@@ -1,7 +1,24 @@
-netlify
-TOML
-Download
-astro.config.mjs (opened in the side panel)
-guide.astro.txt (opened in the side panel — save or paste into src/pages/guides/[guide].astro)
-
-Place package.json, astro.config.mjs, and netlify.toml in your repo root, delete vercel.json, and commit guide.astro.txt as src/pages/guides/[guide].astro. Since package.json now uses @astrojs/netlify ^6.0.0, run npm install locally (or let Netlify rebuild without a stale lockfile if you don't commit one) so package-lock.json stays in sync.
+{
+  "name": "hirecar-nairobi",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node --test tests/*.test.mjs",
+    "check:photos": "node scripts/check-photos.mjs"
+  },
+  "dependencies": {
+    "@astrojs/netlify": "^6.0.0",
+    "astro": "^5.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}
