@@ -1,13 +1,164 @@
----
 export const prerender = true;
+
 import Layout from '../../components/Layout.astro';
-const content={
-'documents-needed':{title:'Documents Needed for Car Hire in Kenya',intro:'Operators commonly request identity and driving documents before approving self-drive hire. Requirements vary by vehicle class, customer profile and supplying fleet.',sections:[['Identification','Kenyan residents may be asked for a National ID, while visitors are generally asked for a passport. The operator may need to verify the person signing the hire agreement.'],['Driving licence','A valid driving licence is normally required for self-drive. Some operators set a minimum age or require a minimum period of driving experience. Foreign visitors should ask whether an International Driving Permit or additional licence translation is required.'],['Deposit and verification','A refundable security deposit may apply. Confirm the amount, accepted payment method, refund timing and deductions in the written agreement. Never assume a deposit is refundable in every circumstance; check the conditions.']]},
-'self-drive-vs-driver':{title:'Self-Drive vs Chauffeur-Driven Car Hire',intro:'The right option depends on route familiarity, schedule, budget and the responsibilities you want to manage.',sections:[['Self-drive','Self-drive offers flexibility for customers who meet the operator’s driver eligibility rules. Confirm licence requirements, age, insurance excess, mileage, fuel, breakdown support and where the vehicle may be driven.'],['Chauffeur-driven','A chauffeur can be useful for airport transfers, business schedules and unfamiliar routes. Confirm daily duty hours, overtime, waiting time, fuel, parking, accommodation and whether the driver stays with the vehicle between stops.'],['Compare the total quote','Compare the full written cost rather than only the headline daily rate. A driver fee may be separate. Self-drive may involve a deposit and insurance excess. Ask what happens if plans change or the vehicle needs replacement.']]},
-'deposits-insurance':{title:'Car Hire Deposits and Insurance Explained',intro:'Deposit and insurance terms are set by the supplying operator. Get the details in writing before making a payment.',sections:[['Security deposit','Ask how much is required, who receives it, which payment methods are accepted, when it is returned and what deductions may apply. Get a receipt and retain the signed hire agreement.'],['Insurance excess','Ask what cover is in place, what exclusions apply, the excess amount, the claims process and whether tyres, glass, underbody or off-road use are treated differently. Do not rely on a general statement that a vehicle is insured.'],['Before handover','Inspect the vehicle with the operator, photograph existing marks, record fuel and mileage, and confirm emergency contact details. Ask for written instructions for breakdowns and accidents.']]},
-'maasai-mara-naivasha':{title:'Maasai Mara and Naivasha Self-Drive Tips',intro:'Longer routes and park-area travel need more planning than ordinary city driving. Vehicle suitability and route permission must be confirmed by the operator.',sections:[['Choose for the route','A 4WD may be appropriate for some rural roads and safari itineraries, but it is not automatically required for every destination. Share your exact lodge, park gate and route so the operator can advise on a suitable vehicle.'],['Confirm the hire terms','Ask about mileage limits, excess-kilometre charges, fuel, spare tyre, recovery support, route restrictions and whether travel on unpaved roads is permitted. Check whether park fees and accommodation are separate.'],['Plan conservatively','Check weather and road conditions, avoid driving when fatigued and allow extra time. Keep the operator’s support number available and follow the written breakdown and accident procedure.']]},
-'jkia-arrival':{title:'JKIA Arrival and Pickup Guide',intro:'A clear arrival plan helps the driver and passenger find each other at Jomo Kenyatta International Airport.',sections:[['Share flight details','Provide airline, flight number, arrival date and scheduled time, passenger count, luggage and final destination. Tell the desk if you have an onward connection or a late-night arrival.'],['Confirm the meeting point','The supplying operator should confirm the terminal, meeting instructions, driver contact and waiting-time policy. Do not assume a driver can wait indefinitely without an additional charge.'],['Plan for traffic and luggage','Allow time for immigration, baggage collection and airport traffic. Choose a vehicle based on actual luggage volume, not passenger count alone. A seven-seater with all seats occupied may have limited luggage space.']]}
-};
-export function getStaticPaths(){return Object.keys(content).map(guide=>({params:{guide},props:{page:content[guide]}}));}const {page}=Astro.props;
+
+
+
+export function getStaticPaths() {
+
+  const content = {
+
+    'documents-needed': {
+
+      title: 'Documents Needed for Car Hire in Kenya',
+
+      intro: 'Operators commonly request identity and driving documents before approving self-drive hire. Requirements vary by vehicle class, customer profile and supplying fleet.',
+
+      sections: [
+
+        ['Identification', 'Kenyan residents may be asked for a National ID, while visitors are generally asked for a passport. The operator may need to verify the person signing the hire agreement.'],
+
+        ['Driving licence', 'A valid driving licence is normally required for self-drive. Some operators set a minimum age or require a minimum period of driving experience. Foreign visitors should ask whether an International Driving Permit or additional licence translation is required.'],
+
+        ['Deposit and verification', 'A refundable security deposit may apply. Confirm the amount, accepted payment method, refund timing and deductions in the written agreement. Never assume a deposit is refundable in every circumstance; check the conditions.']
+
+      ]
+
+    },
+
+    'self-drive-vs-driver': {
+
+      title: 'Self-Drive vs Chauffeur-Driven Car Hire',
+
+      intro: 'The right option depends on route familiarity, schedule, budget and the responsibilities you want to manage.',
+
+      sections: [
+
+        ['Self-drive', 'Self-drive offers flexibility for customers who meet the operator’s driver eligibility rules. Confirm licence requirements, age, insurance excess, mileage, fuel, breakdown support and where the vehicle may be driven.'],
+
+        ['Chauffeur-driven', 'A chauffeur can be useful for airport transfers, business schedules and unfamiliar routes. Confirm daily duty hours, overtime, waiting time, fuel, parking, accommodation and whether the driver stays with the vehicle between stops.'],
+
+        ['Compare the total quote', 'Compare the full written cost rather than only the headline daily rate. A driver fee may be separate. Self-drive may involve a deposit and insurance excess. Ask what happens if plans change or the vehicle needs replacement.']
+
+      ]
+
+    },
+
+    'deposits-insurance': {
+
+      title: 'Car Hire Deposits and Insurance Explained',
+
+      intro: 'Deposit and insurance terms are set by the supplying operator. Get the details in writing before making a payment.',
+
+      sections: [
+
+        ['Security deposit', 'Ask how much is required, who receives it, which payment methods are accepted, when it is returned and what deductions may apply. Get a receipt and retain the signed hire agreement.'],
+
+        ['Insurance excess', 'Ask what cover is in place, what exclusions apply, the excess amount, the claims process and whether tyres, glass, underbody or off-road use are treated differently. Do not rely on a general statement that a vehicle is insured.'],
+
+        ['Before handover', 'Inspect the vehicle with the operator, photograph existing marks, record fuel and mileage, and confirm emergency contact details. Ask for written instructions for breakdowns and accidents.']
+
+      ]
+
+    },
+
+    'maasai-mara-naivasha': {
+
+      title: 'Maasai Mara and Naivasha Self-Drive Tips',
+
+      intro: 'Longer routes and park-area travel need more planning than ordinary city driving. Vehicle suitability and route permission must be confirmed by the operator.',
+
+      sections: [
+
+        ['Choose for the route', 'A 4WD may be appropriate for some rural roads and safari itineraries, but it is not automatically required for every destination. Share your exact lodge, park gate and route so the operator can advise on a suitable vehicle.'],
+
+        ['Confirm the hire terms', 'Ask about mileage limits, excess-kilometre charges, fuel, spare tyre, recovery support, route restrictions and whether travel on unpaved roads is permitted. Check whether park fees and accommodation are separate.'],
+
+        ['Plan conservatively', 'Check weather and road conditions, avoid driving when fatigued and allow extra time. Keep the operator’s support number available and follow the written breakdown and accident procedure.']
+
+      ]
+
+    },
+
+    'jkia-arrival': {
+
+      title: 'JKIA Arrival and Pickup Guide',
+
+      intro: 'A clear arrival plan helps the driver and passenger find each other at Jomo Kenyatta International Airport.',
+
+      sections: [
+
+        ['Share flight details', 'Provide airline, flight number, arrival date and scheduled time, passenger count, luggage and final destination. Tell the desk if you have an onward connection or a late-night arrival.'],
+
+        ['Confirm the meeting point', 'The supplying operator should confirm the terminal, meeting instructions, driver contact and waiting-time policy. Do not assume a driver can wait indefinitely without an additional charge.'],
+
+        ['Plan for traffic and luggage', 'Allow time for immigration, baggage collection and airport traffic. Choose a vehicle based on actual luggage volume, not passenger count alone. A seven-seater with all seats occupied may have limited luggage space.']
+
+      ]
+
+    }
+
+  };
+
+
+
+  return Object.entries(content).map(([guide, page]) => ({
+
+    params: { guide },
+
+    props: { page }
+
+  }));
+
+}
+
+
+
+const { page } = Astro.props;
+
 ---
-<Layout title={`${page.title} | HireCar Nairobi`} description={page.intro}><section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a></div><span class="eyebrow">Kenya car hire guide</span><h1>{page.title}</h1><p>{page.intro}</p></div></section><section class="content"><div class="container prose">{page.sections.map(s=><><h2>{s[0]}</h2><p>{s[1]}</p></>)}<div class="notice">Always obtain the supplying operator's written quote, deposit amount, insurance excess and fuel policy before paying. Inspect and photograph the vehicle at handover.</div><p><a class="button" href="/get-quote/">Request a car hire quote</a></p></div></section></Layout>
+
+<Layout title={`${page.title} | HireCar Nairobi`} description={page.intro}>
+
+  &lt;section class=&quot;page-hero&quot;&gt;
+
+    &lt;div class=&quot;container&quot;&gt;
+
+      &lt;div class=&quot;breadcrumbs&quot;&gt;&lt;a href=&quot;/&quot;&gt;Home&lt;/a&gt; / &lt;a href=&quot;/guides/&quot;&gt;Guides&lt;/a&gt;&lt;/div&gt;
+
+      &lt;span class=&quot;eyebrow&quot;&gt;Kenya car hire guide&lt;/span&gt;
+
+      &lt;h1&gt;{page.title}&lt;/h1&gt;
+
+      &lt;p&gt;{page.intro}&lt;/p&gt;
+
+    &lt;/div&gt;
+
+  &lt;/section&gt;
+
+  &lt;section class=&quot;content&quot;&gt;
+
+    &lt;div class=&quot;container prose&quot;&gt;
+
+      {page.sections.map((s) =&gt; (
+
+        &lt;&gt;
+
+          &lt;h2&gt;{s[0]}&lt;/h2&gt;
+
+          &lt;p&gt;{s[1]}&lt;/p&gt;
+
+        &lt;/&gt;
+
+      ))}
+
+      &lt;div class=&quot;notice&quot;&gt;Always obtain the supplying operator&#39;s written quote, deposit amount, insurance excess and fuel policy before paying. Inspect and photograph the vehicle at handover.&lt;/div&gt;
+
+      &lt;p&gt;&lt;a class=&quot;button&quot; href=&quot;/get-quote/&quot;&gt;Request a car hire quote&lt;/a&gt;&lt;/p&gt;
+
+    &lt;/div&gt;
+
+  &lt;/section&gt;
+
+&lt;/Layout&gt;
+
