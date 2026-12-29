@@ -122,46 +122,46 @@ const { page } = Astro.props;
 
 <Layout title={`${page.title} | HireCar Nairobi`} description={page.intro}>
 
-  &lt;section class=&quot;page-hero&quot;&gt;
+  <section class="page-hero">
 
-    &lt;div class=&quot;container&quot;&gt;
+    <div class="container">
 
-      &lt;div class=&quot;breadcrumbs&quot;&gt;&lt;a href=&quot;/&quot;&gt;Home&lt;/a&gt; / &lt;a href=&quot;/guides/&quot;&gt;Guides&lt;/a&gt;&lt;/div&gt;
+      <div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a></div>
 
-      &lt;span class=&quot;eyebrow&quot;&gt;Kenya car hire guide&lt;/span&gt;
+      <span class="eyebrow">Kenya car hire guide</span>
 
-      &lt;h1&gt;{page.title}&lt;/h1&gt;
+      <h1>{page.title}</h1>
 
-      &lt;p&gt;{page.intro}&lt;/p&gt;
+      <p>{page.intro}</p>
 
-    &lt;/div&gt;
+    </div>
 
-  &lt;/section&gt;
+  </section>
 
-  &lt;section class=&quot;content&quot;&gt;
+  <section class="content">
 
-    &lt;div class=&quot;container prose&quot;&gt;
+    <div class="container prose">
 
-      {page.sections.map((s) =&gt; (
+      {page.sections.map((s) => (
 
-        &lt;&gt;
+        <>
 
-          &lt;h2&gt;{s[0]}&lt;/h2&gt;
+          <h2>{s[0]}</h2>
 
-          &lt;p&gt;{s[1]}&lt;/p&gt;
+          <p>{s[1]}</p>
 
-        &lt;/&gt;
+        </>
 
       ))}
 
-      &lt;div class=&quot;notice&quot;&gt;Always obtain the supplying operator&#39;s written quote, deposit amount, insurance excess and fuel policy before paying. Inspect and photograph the vehicle at handover.&lt;/div&gt;
+      <div class="notice">Always obtain the supplying operator's written quote, deposit amount, insurance excess and fuel policy before paying. Inspect and photograph the vehicle at handover.</div>
 
-      &lt;p&gt;&lt;a class=&quot;button&quot; href=&quot;/get-quote/&quot;&gt;Request a car hire quote&lt;/a&gt;&lt;/p&gt;
+      <p><a class="button" href="/get-quote/">Request a car hire quote</a></p>
 
-    &lt;/div&gt;
+    </div>
 
-  &lt;/section&gt;
+  </section>
 
-&lt;/Layout&gt;
+</Layout>
 
 

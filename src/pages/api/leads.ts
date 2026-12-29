@@ -24,6 +24,8 @@ export async function POST({ request }: { request: Request }) {
     const target = new URL(webhook); if (process.env.LEADS_WEBHOOK_SECRET) target.searchParams.set('secret', process.env.LEADS_WEBHOOK_SECRET);
     const response = await fetch(target, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
     if (!response.ok) return json({ error: 'We could not forward your enquiry. Please try WhatsApp.' }, 502);
+    const saved = await response.json();
+    if (!saved?.ok) return json({ error: 'We could not forward your enquiry. Please try WhatsApp.' }, 502);
     return json({ ok: true, booking_ref: payload.booking_ref });
   } catch { return json({ error: 'We could not forward your enquiry. Please try WhatsApp.' }, 502); }
 }

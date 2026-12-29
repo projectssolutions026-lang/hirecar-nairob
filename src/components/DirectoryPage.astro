@@ -1,6 +1,6 @@
 ---
 import Layout from './Layout.astro';
 import Photo from './Photo.astro';
-const {title,description,items,base,labelField='name',intro,kind='general'}=Astro.props;
+const {title,description,items,base,intro}=Astro.props;
 ---
-<Layout title={`${title} | HireCar Nairobi`} description={description}><section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / {title}</div><span class="eyebrow">HireCar Nairobi</span><h1>{title}</h1><p>{intro}</p></div></section><section class="section"><div class="container"><div class="grid">{items.map((item)=> <article class="card"><div class="card-photo"><Photo key={item.photo} alt={`${item.name} in Kenya`}/></div><div class="card-body"><h3>{item[labelField]}</h3><p>{item.intro || item.uniqueAngle || item.description || 'Explore availability, indicative rates and booking requirements.'}</p><a class="button" href={`${base}${item.slug}/`}>View details</a></div></article>)}</div></div></section></Layout>
+<Layout title={`${title} | HireCar Nairobi`} description={description}><section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / {title}</div><span class="eyebrow">HireCar Nairobi</span><h1>{title}</h1><p>{intro}</p></div></section><section class="section"><div class="container"><div class="grid">{items.map((item)=> <article class="card"><div class="card-photo"><Photo key={item.photo} alt={`${item.name} in Kenya`}/></div><div class="card-body"><h3>{item.name}</h3><p>{item.intro || item.uniqueAngle || item.description || 'Explore availability, indicative rates and booking requirements.'}</p><a class="button" href={`${base}${item.slug}/`}>View details</a></div></article>)}</div></div></section></Layout>
