@@ -1,0 +1,5 @@
+---
+export const prerender = true;
+import DirectoryPage from '../../components/DirectoryPage.astro'; import locations from '../../data/locations.json';
+---
+<DirectoryPage title="Car Hire Locations in Kenya" description="Explore car hire pickup and delivery locations across Kenya." items={locations} base="/locations/" intro="Find local pickup information, airport handover notes and vehicle options for Nairobi, the coast, Rift Valley and other destinations. Availability depends on partner fleet coverage."/>

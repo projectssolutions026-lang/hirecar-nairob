@@ -1,0 +1,4 @@
+[
+{"slug":"jkia-nairobi","from":"JKIA","to":"Nairobi CBD","kind":"airport-zone","distanceKm":18,"typicalTime":"35–90 minutes depending on traffic","transferPrice":{"min":2500,"max":4500},"rideshareReference":{"min":1800,"max":3500},"taxiReference":{"min":2500,"max":4500},"recommendedVehicles":["economy-cars","toyota-noah","van"],"roadNotes":["Traffic can vary substantially by time of day.","Confirm terminal meeting point and waiting policy."],"checked":"2026-12-18"},
+{"slug":"nairobi-masai-mara","from":"Nairobi","to":"Maasai Mara","kind":"safari","distanceKm":270,"typicalTime":"Approximately 5–6 hours, route and conditions vary","recommendedVehicles":["toyota-prado","land-cruiser","safari-land-cruiser"],"roadNotes":["Confirm park entry arrangements and vehicle suitability.","Allow for road and weather conditions.","Confirm fuel, driver duty and overnight costs."],"checked":"2026-12-18"}
+]

@@ -1,0 +1,5 @@
+---
+export const prerender = true;
+import DirectoryPage from '../../components/DirectoryPage.astro'; import vehicles from '../../data/vehicles.json';
+---
+<DirectoryPage title="Car Hire Fleet in Kenya" description="Browse car hire options in Nairobi and across Kenya." items={vehicles} base="/cars/" intro="Browse economy cars, SUVs, 4×4 vehicles, MPVs, vans and chauffeur-driven options. Rates are indicative and availability is confirmed by supplying operators."/>

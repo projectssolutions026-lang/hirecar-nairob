@@ -1,0 +1,5 @@
+---
+export const prerender = true;
+import Layout from '../../components/Layout.astro'; const guides=[['documents-needed','Documents needed for car hire in Kenya'],['self-drive-vs-driver','Self-drive vs chauffeur-driven hire'],['deposits-insurance','Deposits and insurance excess explained'],['maasai-mara-naivasha','Maasai Mara and Naivasha self-drive tips'],['jkia-arrival','JKIA arrival and pickup guide']];
+---
+<Layout title="Kenya Car Hire Guides | HireCar Nairobi" description="Practical guides to documents, deposits, insurance, self-drive and airport pickups in Kenya."><section class="page-hero"><div class="container"><span class="eyebrow">Practical information</span><h1>Kenya car hire guides</h1><p>Understand common hire requirements and the questions to ask before confirming a vehicle.</p></div></section><section class="section"><div class="container link-list">{guides.map(g=><a href={`/guides/${g[0]}/`}><b>{g[1]}</b><br/><span class="small">Read the guide →</span></a>)}</div></section></Layout>

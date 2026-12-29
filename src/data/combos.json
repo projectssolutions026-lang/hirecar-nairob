@@ -1,0 +1,6 @@
+[
+{"slug":"prado-nairobi","vehicle":"toyota-prado","location":"nairobi","service":"self-drive","uniqueAngle":"Prado hire in Nairobi for city and upcountry journeys, with 4WD suitability and operator-confirmed terms.","publish":true},
+{"slug":"self-drive-mombasa","location":"mombasa","service":"self-drive","uniqueAngle":"Self-drive car hire in Mombasa for coastal stays, airport arrivals and flexible local travel.","publish":true},
+{"slug":"van-nairobi","location":"nairobi","vehicle":"van","service":"chauffeur","uniqueAngle":"Passenger van hire in Nairobi for group transfers, events and organised business travel.","publish":true},
+{"slug":"4x4-nairobi","location":"nairobi","vehicle":"toyota-prado","service":"4x4-safari","uniqueAngle":"4x4 hire from Nairobi for safari routes and longer journeys, with route and vehicle checks before confirmation.","publish":true}
+]

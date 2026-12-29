@@ -1,0 +1,5 @@
+---
+export const prerender = true;
+import DirectoryPage from '../../components/DirectoryPage.astro'; import services from '../../data/services.json';
+---
+<DirectoryPage title="Car Hire Services in Kenya" description="Self-drive, chauffeur, airport transfer, safari and monthly car hire services." items={services} base="/services/" intro="Choose the type of car hire that fits your journey. Each service page explains likely requirements, pricing considerations and what to confirm with the supplying operator."/>

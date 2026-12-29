@@ -1,0 +1,7 @@
+---
+const { key, alt = 'Vehicle photography pending approved local image' } = Astro.props;
+// Real fleet photographs must be added to src/assets/photos and registered in IMAGES.md.
+const photos = {};
+const src = photos[key];
+---
+{src ? <img src={src} alt={alt} loading="lazy"/> : <div class="photo-placeholder" role="img" aria-label={alt}><span>Approved local vehicle photo</span><small>Photo asset required before launch</small></div>}
