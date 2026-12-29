@@ -1,0 +1,46 @@
+{
+ "prado-hero": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/TLC_Prado_150.jpg?width=1200",
+  "credit": "https://commons.wikimedia.org/wiki/File:TLC_Prado_150.jpg"
+ },
+ "land-cruiser": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2018_Toyota_Land_Cruiser_200_4.5_VX_in_White_Pearl_Crystal_Shine%2C_front_right.jpg?width=1200",
+  "credit": "https://commons.wikimedia.org/wiki/File:2018_Toyota_Land_Cruiser_200_4.5_VX_in_White_Pearl_Crystal_Shine%2C_front_right.jpg"
+ },
+ "noah": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2018_Toyota_Noah_R80.jpg?width=1200",
+  "credit": "https://commons.wikimedia.org/wiki/File:2018_Toyota_Noah_R80.jpg"
+ },
+ "hiace": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/14_seated_Public_Service_Vehicle_%28PSV%29_02.jpg?width=1200",
+  "credit": "https://commons.wikimedia.org/wiki/File:14_seated_Public_Service_Vehicle_%28PSV%29_02.jpg"
+ },
+ "bus": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2022Matatu.jpg?width=1200",
+  "credit": "https://commons.wikimedia.org/wiki/File:2022Matatu.jpg"
+ },
+ "luxury": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Mercedes-Benz_W463_G_350_BlueTEC_01.jpg?width=1200",
+  "credit": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_W463_G_350_BlueTEC_01.jpg"
+ },
+ "economy": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_Vitz_1.3F_%28XP130%29_front.JPG?width=1200",
+  "credit": "https://commons.wikimedia.org/wiki/File:Toyota_Vitz_1.3F_%28XP130%29_front.JPG"
+ },
+ "compact-suv": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_RAV4_XA40.jpg?width=1200",
+  "credit": "https://commons.wikimedia.org/wiki/File:Toyota_RAV4_XA40.jpg"
+ },
+ "pickup": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2021_Toyota_Hilux_Revo_GR_Sport_Double-Cab_2.8_4x4.jpg?width=1200",
+  "credit": "https://commons.wikimedia.org/wiki/File:2021_Toyota_Hilux_Revo_GR_Sport_Double-Cab_2.8_4x4.jpg"
+ },
+ "safari-land-cruiser": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Safari_vehicles_in_Samburu_National_Reserve%2C_Kenya.jpg?width=1200",
+  "credit": "https://commons.wikimedia.org/wiki/File:Safari_vehicles_in_Samburu_National_Reserve%2C_Kenya.jpg"
+ },
+ "hero": {
+  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Safari_vehicle_parked_under_acacia_tree_on_savanna%2C_Maasai_Mara%2C_Kenya.jpg?width=2000",
+  "credit": "https://commons.wikimedia.org/wiki/File:Safari_vehicle_parked_under_acacia_tree_on_savanna%2C_Maasai_Mara%2C_Kenya.jpg"
+ }
+}
