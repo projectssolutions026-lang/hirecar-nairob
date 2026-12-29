@@ -1,6 +1,9 @@
 import { defineConfig } from 'astro/config';
-import vercel from '@astrojs/vercel';
+import netlify from '@astrojs/netlify';
 
-// Server output keeps /api/wa and /api/leads on Vercel functions.
+// Server output keeps /api/wa and /api/leads on Netlify Functions.
 // All marketing pages explicitly opt into prerendering for fast static delivery.
-export default defineConfig({ output: 'server', adapter: vercel() });
+export default defineConfig({
+  output: 'server',
+  adapter: netlify(),
+});
