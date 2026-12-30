@@ -8,7 +8,7 @@ export async function POST({ request }: { request: Request }) {
   if (hits.length >= 8) return json({ error: 'Too many requests. Please try again later.' }, 429);
   hits.push(now); recent.set(ip, hits);
   let data: Record<string, unknown>;
-  try { data = await request.json(); } catch { return json({ error: 'Invalid request.' }, 400); }
+  try { data = await request.json(); if (!data || typeof data !== 'object') throw new Error(); } catch { return json({ error: 'Invalid request.' }, 400); }
   if (String(data.website || '').trim()) return json({ ok: true }); // honeypot
   const name = String(data.name || '').trim(); const phone = String(data.phone || '').trim();
   const consent = data.consent === true || data.consent === 'true' || data.consent === 'on';

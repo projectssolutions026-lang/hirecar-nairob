@@ -3,12 +3,12 @@ import routes from '../data/routes.json';
 import { site } from '../config';
 export type Band = { min: number; max: number };
 export function convertUsd(value: number, rate: number = site.usdRate) { return Math.round(value / rate); }
-export function estimateHire(input: { vehicleSlug: string; days: number; withDriver: boolean; startDate?: string; corporate?: boolean }) {
+export function estimateHire(input: { vehicleSlug: string; days: number; withDriver: boolean; startDate?: string }) {
   const v = vehicles.find(x => x.slug === input.vehicleSlug);
   if (!v) throw new Error('Choose a listed vehicle.');
   if (input.withDriver && !v.chauffeurAvailable) throw new Error(`${v.name} is not listed with a driver. Choose self-drive.`);
   if (!input.withDriver && !v.selfDriveAvailable) throw new Error(`${v.name} is not listed for self-drive. Choose with driver.`);
-  const days = Math.max(1, Math.floor(input.days || 1));
+  const days = Math.min(365, Math.max(1, Math.floor(input.days || 1)));
   const rates = v.rates as Record<string, Band | undefined>;
   const baseBand = input.withDriver ? (rates.withDriverDaily ?? rates.selfDriveDaily) : (rates.selfDriveDaily ?? rates.withDriverDaily);
   const band = days >= 30 ? (rates.monthly ? { min: rates.monthly.min / 30, max: rates.monthly.max / 30 } : (baseBand ? { min: baseBand.min * 0.65, max: baseBand.max * 0.75 } : undefined)) : days >= 7 ? (rates.weeklyPerDay ?? baseBand) : baseBand;
