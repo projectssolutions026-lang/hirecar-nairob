@@ -20,7 +20,7 @@ Astro + Netlify car-hire inquiry website built against `Nairobi-Car-Hire-Dev-Bri
 
 ## Netlify environment variables
 
-- `LEADS_WEBHOOK_URL`: deployed Google Apps Script web app URL. Without it the quote form shows an error and offers WhatsApp.
+- `LEADS_WEBHOOK_URL`: deployed Google Apps Script web app URL. Optional: the quote form always opens WhatsApp, and also logs the lead to the Sheet when this is set.
 - `LEADS_WEBHOOK_SECRET`: optional shared secret.
 
 The WhatsApp number is set in `src/config.ts`.
@@ -58,4 +58,4 @@ All prices are indicative seed bands from the supplied brief and must be verifie
 
 - API rate limiting uses an in-memory per-instance limiter as a basic safeguard; production-grade distributed rate limiting should be added if traffic requires it.
 - The Apps Script secret is passed as a query parameter because Apps Script web apps do not reliably expose custom request headers. Protect the deployment URL and rotate secrets if exposed.
-- The current quote form forwards to Apps Script; confirm the webhook response and sheet permissions in the deployed environment.
+- The quote form opens WhatsApp and sends a copy to Apps Script in the background; confirm the webhook response and sheet permissions in the deployed environment.
