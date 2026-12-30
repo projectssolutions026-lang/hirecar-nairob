@@ -3,8 +3,8 @@
   "short_name": "HireCar",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#17481b",
-  "theme_color": "#17481b",
+  "background_color": "#10271f",
+  "theme_color": "#10271f",
   "icons": [
     {
       "src": "/icon-192.png",
