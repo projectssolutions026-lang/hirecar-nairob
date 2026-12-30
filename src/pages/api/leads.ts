@@ -1,4 +1,5 @@
 export const prerender = false;
+import { site } from '../../config';
 const recent = new Map<string, number[]>();
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 export async function POST({ request }: { request: Request }) {
@@ -17,7 +18,7 @@ export async function POST({ request }: { request: Request }) {
   for (const key of allowed) payload[key] = String(data[key] ?? '').slice(0, key === 'notes' ? 1500 : 200);
   payload.consent = 'true'; payload.submitted_at = new Date().toISOString();
   const date = new Date(); const stamp = `${String(date.getFullYear()).slice(-2)}${String(date.getMonth()+1).padStart(2,'0')}${String(date.getDate()).padStart(2,'0')}`;
-  payload.booking_ref = `HCN-${stamp}-${crypto.randomUUID().slice(0,4).toUpperCase()}`;
+  payload.booking_ref = `${site.bookingRefPrefix}-${stamp}-${crypto.randomUUID().slice(0,4).toUpperCase()}`;
   const webhook = process.env.LEADS_WEBHOOK_URL;
   if (!webhook) return json({ error: 'The quote form is temporarily unavailable. Please contact the hire desk on WhatsApp.' }, 503);
   try {

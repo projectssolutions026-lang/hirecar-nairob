@@ -1,6 +1,6 @@
 # HireCar Nairobi — V1
 
-Astro + Vercel car-hire inquiry website built against `Nairobi-Car-Hire-Dev-Brief.pdf`.
+Astro + Netlify car-hire inquiry website built against `Nairobi-Car-Hire-Dev-Brief.pdf`.
 
 ## Local development
 
@@ -9,23 +9,21 @@ Astro + Vercel car-hire inquiry website built against `Nairobi-Car-Hire-Dev-Brie
 - `npm run dev`
 - `npm run build`
 
-## Vercel settings
+## Netlify settings
 
-- Framework: Astro
-- Build command: `npm run build`
-- Output directory: `.vercel/output` (managed by the Vercel adapter; leave default)
-- Node.js: 22.x
-- Root directory: repository root
+- Import the Git repository (dragging a folder or zip onto Netlify will not run the build or deploy the `/api` functions)
+- Build command `npm run build`, publish directory `dist` (both set in `netlify.toml`)
+- Base directory: the folder containing `package.json`
+- Node.js 22
 
-Astro uses `output: 'server'` with the Vercel adapter because `/api/leads` and `/api/wa` are serverless endpoints. Marketing pages, data-driven detail pages, sitemap and robots are prerendered at build time. Do not set the removed `output: 'hybrid'` option.
+`/api/leads` and `/api/wa` run as Netlify Functions; other pages are prerendered.
 
-## Required Vercel environment variables
+## Netlify environment variables
 
-- `WHATSAPP_NUMBER`: digits only, international format without `+` (e.g. country code + number). Never place this in browser code.
-- `LEADS_WEBHOOK_URL`: deployed Google Apps Script web app URL.
-- `LEADS_WEBHOOK_SECRET`: optional shared secret; configure the same Script Property in Apps Script.
+- `LEADS_WEBHOOK_URL`: deployed Google Apps Script web app URL. Without it the quote form shows an error and offers WhatsApp.
+- `LEADS_WEBHOOK_SECRET`: optional shared secret.
 
-No payment fields or checkout flows are included in V1.
+The WhatsApp number is set in `src/config.ts`.
 
 ## Google Sheets lead pipeline
 
@@ -33,7 +31,7 @@ No payment fields or checkout flows are included in V1.
 2. Open Extensions → Apps Script and paste `scripts/leads-webhook.gs`.
 3. If using a secret, add Script Property `LEADS_WEBHOOK_SECRET`.
 4. Deploy as a web app, execute as the sheet owner, allow access as required for your operational setup.
-5. Add the web app URL and matching secret to Vercel environment variables.
+5. Add the web app URL and matching secret to Netlify environment variables.
 
 Test with a real form submission after deployment. The Apps Script endpoint should append the lead to the `Leads` tab.
 

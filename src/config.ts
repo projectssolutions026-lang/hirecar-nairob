@@ -8,7 +8,6 @@ export const site = {
   partners: [],
   partnerDisclosure: 'Vehicles are supplied by independent, vetted car-hire operators in Kenya.',
   contactEmail: '',
-  privacyEmail: '',
   retentionMonths: 24,
   bookingRefPrefix: 'HCN',
   analytics: { enabled: false, measurementId: '' }

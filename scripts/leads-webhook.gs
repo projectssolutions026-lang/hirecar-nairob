@@ -1,4 +1,4 @@
-/** Deploy as a Google Apps Script web app. Set Script Property LEADS_WEBHOOK_SECRET to match Vercel. */
+/** Deploy as a Google Apps Script web app. Set Script Property LEADS_WEBHOOK_SECRET to match Netlify. */
 function doPost(e) {
   const expected = PropertiesService.getScriptProperties().getProperty('LEADS_WEBHOOK_SECRET') || '';
   const supplied = (e && e.parameter && e.parameter.secret) || '';
